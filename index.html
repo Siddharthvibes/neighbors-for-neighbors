@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cinco Ranch Neighbors Helping Neighbors</title>
+<style>
+:root{--maroon:#70263d;--sage:#477b67;--sage-light:#e8f0eb;--gold:#c9a45c;--ink:#26343a;--muted:#68747a;--paper:#fbfaf6;--white:#fff;--line:#e5e4dc}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+header{background:linear-gradient(125deg,var(--maroon),#4d1c2d);color:white;padding:40px 22px 28px;border-bottom:6px solid var(--gold)}
+.wrap{max-width:1120px;margin:auto}
+.eyebrow{text-transform:uppercase;letter-spacing:.14em;font-size:.78rem;font-weight:700;color:#f0dba9}
+.brand-lockup{display:flex;align-items:center;gap:16px;margin-bottom:14px}
+.brand-mark{width:72px;height:72px;flex:0 0 auto}
+.brand-name{font-size:1.12rem;font-weight:850;line-height:1.2;color:#fff}
+.brand-sub{font-size:.76rem;letter-spacing:.06em;color:#f0dba9;margin-top:3px}
+h1{font-size:clamp(1.85rem,4.5vw,2.85rem);line-height:1.12;margin:8px 0}
+header p{max-width:680px;color:#f8edf0;font-size:1.05rem;margin:0}
+
+/* Tabs */
+.tabs{background:var(--white);border-bottom:1px solid var(--line);padding:0 22px}
+.tabs .wrap{display:flex;gap:4px}
+.tab-btn{appearance:none;border:none;background:transparent;padding:14px 22px;font:inherit;font-weight:700;font-size:.98rem;color:var(--muted);cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-1px;transition:color .15s,border-color .15s}
+.tab-btn:hover{color:var(--ink)}
+.tab-btn.active{color:var(--maroon);border-bottom-color:var(--maroon)}
+
+.notice{background:var(--white);border:1px solid var(--line);border-left:5px solid var(--sage);border-radius:12px;padding:16px 20px;margin:24px auto;color:var(--muted)}
+section{padding:10px 0 34px}h2{font-size:1.5rem;color:var(--maroon);margin:14px 0 6px}
+.intro{color:var(--muted);margin:0 0 20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.card{background:white;border:1px solid var(--line);border-radius:16px;padding:21px;box-shadow:0 3px 12px #2b303008;display:flex;flex-direction:column}
+.card h3{margin:0 0 6px;font-size:1.14rem;color:var(--ink)}
+.org{font-size:.74rem;letter-spacing:.07em;text-transform:uppercase;color:var(--sage);font-weight:800}
+.age{display:inline-flex;align-self:flex-start;margin:10px 0 12px;background:var(--sage-light);color:#28543f;border-radius:99px;padding:5px 11px;font-size:.82rem;font-weight:750}
+.card p{margin:0 0 12px;color:#4c5a60}
+.link{margin-top:auto;display:inline-block;color:var(--maroon);font-weight:750;text-decoration:none;border-bottom:1px solid #d8b8c3;padding-bottom:2px;align-self:flex-start}
+.link:hover{text-decoration:underline}
+.form-link{display:inline-block;margin-top:10px;background:var(--maroon);color:#fff !important;padding:9px 16px;border-radius:8px;text-decoration:none;font-weight:700;font-size:.92rem;border:none}
+.form-link:hover{opacity:.92}
+.panel{display:none}
+.panel.active{display:block}
+footer{background:#f0eee7;border-top:1px solid var(--line);padding:24px;color:var(--muted);font-size:.88rem}
+small{color:var(--muted)}
+@media(max-width:560px){header{padding:28px 16px}.card{padding:18px}.brand-mark{width:58px;height:58px}.tab-btn{padding:12px 14px;font-size:.9rem}}
+</style>
+</head>
+<body>
+<header>
+<div class="wrap">
+<div class="brand-lockup" aria-label="Cinco Ranch Neighbors Helping Neighbors">
+<svg class="brand-mark" viewBox="0 0 96 96" role="img" aria-label="Homes and a heart">
+  <circle cx="48" cy="48" r="45" fill="#f8f3e7" stroke="#c9a45c" stroke-width="3"/>
+  <path d="M14 47 35 29 56 47V72H20V47Z" fill="#477b67"/>
+  <path d="M43 43 64 25 85 43V72H49V43Z" fill="#70263d"/>
+  <path d="M48 54c-7-8-17 2-10 10l10 9 10-9c7-8-3-18-10-10Z" fill="#c9a45c" stroke="#fff" stroke-width="1.5"/>
+  <rect x="29" y="53" width="9" height="19" rx="1" fill="#f8f3e7"/>
+  <rect x="64" y="48" width="9" height="10" rx="1" fill="#f8f3e7"/>
+</svg>
+<div>
+  <div class="eyebrow">Cinco Ranch • Katy, Texas</div>
+  <div class="brand-name">Neighbors Helping Neighbors</div>
+  <div class="brand-sub">Community • Kindness • Connection</div>
+</div>
+</div>
+<h1>Neighbors Helping Neighbors</h1>
+<p>Local ways to give and volunteer in the Cinco Ranch area and nearby (about a 10-mile radius). Choose a tab below.</p>
+</div>
+</header>
+
+<div class="tabs">
+  <div class="wrap">
+    <button class="tab-btn active" data-tab="goods" type="button">Items Needed</button>
+    <button class="tab-btn" data-tab="volunteers" type="button">Volunteer Opportunities</button>
+  </div>
+</div>
+
+<main class="wrap">
+
+  <!-- ========== ITEMS NEEDED ========== -->
+  <div id="panel-goods" class="panel active">
+    <div class="notice"><strong>Before you drop off:</strong> Needs change. Call or check the organization’s website for the current list, hours, and any restrictions (frozen items, gently used only, etc.).</div>
+
+    <section>
+      <h2>Current donation needs</h2>
+      <p class="intro">Featured requests from organizations serving the Cinco Ranch / Katy area.</p>
+      <div class="grid">
+
+        <article class="card">
+          <div class="org">Katy Christian Ministries</div>
+          <h3>Turkeys, hams &amp; pantry staples</h3>
+          <span class="age">All ages can donate</span>
+          <p>Holiday and year-round food pantry support. Keep frozen items frozen until drop-off. Non-perishables, baby items, and personal care products are also needed.</p>
+          <p><small>Food Pantry: 3506 Porter Rd., Suite F, Katy</small></p>
+          <a class="link" href="https://ktcm.org/" target="_blank" rel="noopener">Website &amp; donation info ↗</a>
+        </article>
+
+        <article class="card">
+          <div class="org">The Ballard House</div>
+          <h3>Household supplies &amp; meals</h3>
+          <span class="age">All ages can donate</span>
+          <p>No-cost temporary housing for patients and caregivers. Needed items often include paper products, cleaning supplies, blankets, food, and gift cards. Meals for guests are always welcome.</p>
+          <p><small>21421 Cinco Park Rd., Katy</small></p>
+          <a class="link" href="https://www.theballardhouse.org/" target="_blank" rel="noopener">Website &amp; giving ↗</a>
+        </article>
+
+        <article class="card">
+          <div class="org">Monty Ballard YMCA at Cinco Ranch</div>
+          <h3>Athletic shoes</h3>
+          <span class="age">All ages can donate</span>
+          <p>Clean, gently used athletic shoes in good condition. Ask the front desk about the current collection window. This is a donation opportunity, not a staffed volunteer role.</p>
+          <p><small>22807 Westheimer Pkwy., Katy</small></p>
+          <a class="link" href="https://ymcahouston.org/locations/monty-ballard-ymca-cinco-ranch" target="_blank" rel="noopener">Branch website ↗</a>
+        </article>
+
+        <article class="card">
+          <div class="org">Clothed by Faith • Katy</div>
+          <h3>Clothing, shoes, new socks &amp; underwear</h3>
+          <span class="age">All ages can donate</span>
+          <p>Gently used clothing and shoes, plus new socks and underwear for clients. Drop-offs accepted at the Katy warehouse during open hours.</p>
+          <p><small>802 Dominion Dr., Suites 100–300, Katy</small></p>
+          <a class="link" href="https://www.clothedbyfaith.org/" target="_blank" rel="noopener">Website &amp; donation guidelines ↗</a>
+        </article>
+
+        <article class="card">
+          <div class="org">Katy Responds</div>
+          <h3>Building materials &amp; tools</h3>
+          <span class="age">All ages can donate</span>
+          <p>Supports home repair and restoration for vulnerable families. Financial gifts and usable building materials help projects move forward. Contact them for current material needs.</p>
+          <p><small>Serving Fort Bend, western Harris &amp; Waller areas</small></p>
+          <a class="link" href="https://www.katyresponds.org/" target="_blank" rel="noopener">Website ↗</a>
+        </article>
+
+        <article class="card">
+          <div class="org">Lunches of Love</div>
+          <h3>Juice boxes, snacks &amp; food items</h3>
+          <span class="age">All ages can donate</span>
+          <p>Provides free sack lunches and weekend care packages for children in Fort Bend County schools. Especially needs juice boxes, fruit cups, granola bars, snack bags, and gift cards. Drop-offs accepted on the front porch anytime.</p>
+          <p><small>1416 Radio Lane, Rosenberg (serves Katy-area schools)</small></p>
+          <a class="link" href="https://lunchesoflove.net/get-involved/" target="_blank" rel="noopener">Donate / Get Involved ↗</a>
+        </article>
+
+        <article class="card">
+          <div class="org">Sleep in Heavenly Peace • Houston Central West (Katy)</div>
+          <h3>Bedding, pillows &amp; mattresses</h3>
+          <span class="age">All ages can donate</span>
+          <p>Builds and delivers free beds to children who are sleeping on the floor. New or gently used twin bedding, pillows, and mattresses help complete the beds. Check the chapter page for current drop-off locations.</p>
+          <p><small>Katy chapter – bedding drop-off locations listed on their site</small></p>
+          <a class="link" href="https://shpbeds.org/chapter/tx-houston-central-w/" target="_blank" rel="noopener">Chapter page &amp; drop-offs ↗</a>
+        </article>
+
+      </div>
+    </section>
+  </div>
+
+  <!-- ========== VOLUNTEER OPPORTUNITIES ========== -->
+  <div id="panel-volunteers" class="panel">
+    <div class="notice"><strong>Before you sign up:</strong> Age limits, training, background checks, and shifts can change by role. Complete the linked volunteer form and follow the organization’s process. When an age is listed “with adult,” a registered adult must also volunteer alongside the minor.</div>
+
+    <section>
+      <h2>Local volunteer roles</h2>
+      <p class="intro">Organizations serving Cinco Ranch, Katy, and the surrounding area. Each card includes the minimum age and a direct link to the official volunteer form or registration page.</p>
+      <div class="grid">
+
+        <article class="card">
+          <div class="org">Katy Christian Ministries</div>
+          <h3>Food pantry, garden, resale &amp; more</h3>
+          <span class="age">Minimum age: 13+ (13–15 with adult); Food Pantry 16+</span>
+          <p>Help sort donations, assist clients, work in the community garden, or support administrative tasks. Application, orientation, and handbook review required. No walk-ins.</p>
+          <p><small>3506 Porter Rd. area, Katy</small></p>
+          <a class="form-link" href="https://ktcm.org/volunteer-opportunities-katy-tx/" target="_blank" rel="noopener">Volunteer Application ↗</a>
+        </article>
+
+        <article class="card">
+          <div class="org">Clothed by Faith • Katy</div>
+          <h3>Sort clothing &amp; prepare packages</h3>
+          <span class="age">Minimum age: 14+ (14–15 with adult; 1 adult per 2 minors)</span>
+          <p>Two-hour weekday warehouse shifts (10 am–4 pm). Register first, watch the training videos, then use their scheduling system for shifts. Groups limited in size.</p>
+          <p><small>802 Dominion Dr., Suites 100–300, Katy</small></p>
+          <a class="form-link" href="https://www.clothedbyfaith.org/volunteer" target="_blank" rel="noopener">Volunteer Registration ↗</a>
+        </article>
+
+        <article class="card">
+          <div class="org">The Ballard House</div>
+          <h3>Hospitality, meals &amp; house support</h3>
+          <span class="age">Minimum age: 13+ independent; under 13 with adult</span>
+          <p>Help with meals, cleaning, organizing, landscaping, or guest hospitality at this temporary housing home for patients and caregivers. Students 13+ use their SignUp.com system (1 hour/day).</p>
+          <p><small>21421 Cinco Park Rd., Katy</small></p>
+          <a class="form-link" href="https://www.theballardhouse.org/" target="_blank" rel="noopener">Volunteer Sign-up (Website) ↗</a>
+        </article>
+
+        <article class="card">
+          <div class="org">Katy Responds</div>
+          <h3>Home repair &amp; restoration</h3>
+          <span class="age">Minimum age: varies by task (13+ with parent rules; 16–17 with chaperone)</span>
+          <p>Construction, painting, cleanup, landscaping, and admin support for families needing safe homes. Workdays typically Tue/Thu/Sat. Complete the initial registration form before attending.</p>
+          <p><small>Serving Fort Bend, western Harris &amp; Waller</small></p>
+          <a class="form-link" href="https://www.katyresponds.org/volunteer" target="_blank" rel="noopener">Initial Volunteer Registration ↗</a>
+        </article>
+
+        <article class="card">
+          <div class="org">Fort Bend County Libraries • Cinco Ranch Branch</div>
+          <h3>Teen Advisory Group (TAG) &amp; library help</h3>
+          <span class="age">TAG: grades 9–12; other library roles: contact branch (often 13+)</span>
+          <p>TAG members help plan teen programs and earn service hours during the school year. For general volunteering, contact the Cinco Ranch Branch Youth Services desk to apply.</p>
+          <p><small>2620 Commercial Center Blvd., Katy</small></p>
+          <a class="form-link" href="https://www.fortbendlibraries.gov/teens" target="_blank" rel="noopener">Teen / Volunteer Info ↗</a>
+        </article>
+
+        <article class="card">
+          <div class="org">Texas Children’s Hospital West Campus</div>
+          <h3>Hospital volunteer program</h3>
+          <span class="age">Junior (summer): 15+; Adult: 18+ and high-school graduate</span>
+          <p>Ongoing weekly commitment (typically 3 hours, 6+ months) plus screening, health clearance, and training. Adult applications open seasonally; check the West Campus page for current windows.</p>
+          <p><small>18200 Katy Fwy., Katy</small></p>
+          <a class="form-link" href="https://www.texaschildrens.org/patients-families/volunteer-services/west-campus" target="_blank" rel="noopener">West Campus Volunteer Info ↗</a>
+        </article>
+
+        <article class="card">
+          <div class="org">Lunches of Love</div>
+          <h3>Pack lunches &amp; decorate bags</h3>
+          <span class="age">All ages welcome (kids can decorate bags); delivery 6+ with adult</span>
+          <p>Help pack sack lunches, decorate bags, bag dry goods, make sandwiches, or deliver meals. 100% volunteer-run. Sign up on their online calendar. Great for families and groups.</p>
+          <p><small>1416 Radio Lane, Rosenberg (serves Katy-area schools)</small></p>
+          <a class="form-link" href="https://lunchesoflove.net/get-involved/" target="_blank" rel="noopener">Volunteer Sign-up ↗</a>
+        </article>
+
+        <article class="card">
+          <div class="org">Sleep in Heavenly Peace • Houston Central West (Katy)</div>
+          <h3>Build &amp; deliver beds for kids</h3>
+          <span class="age">Minimum age: 12+ (12–17 with legal guardian); under 12 with parent supervision</span>
+          <p>Help build bunk beds (no experience needed — tools and training provided) or deliver finished beds to children who don’t have one. Check the chapter calendar for upcoming build days and register there.</p>
+          <p><small>Katy chapter – build locations vary (often local parking lots / churches)</small></p>
+          <a class="form-link" href="https://shpbeds.org/chapter/tx-houston-central-w/" target="_blank" rel="noopener">Chapter Calendar &amp; Sign-up ↗</a>
+        </article>
+
+      </div>
+    </section>
+  </div>
+
+</main>
+
+<footer>
+<div class="wrap">
+<strong>Cinco Ranch Neighbors Helping Neighbors</strong><br>
+Community resource for the Cinco Ranch area and nearby neighborhoods (about a 10-mile radius). Always verify current needs, ages, and schedules directly with each organization.<br>
+<small>Design colors inspired by Cinco Ranch community branding: burgundy, sage, warm ivory, and gold.</small>
+</div>
+</footer>
+
+<script>
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('panel-' + btn.dataset.tab).classList.add('active');
+  });
+});
+</script>
+</body>
+</html>
