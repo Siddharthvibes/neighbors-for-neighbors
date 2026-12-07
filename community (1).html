@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Neighbor board · Neighbors Helping Neighbors</title>
+<style>
+:root{--bg:#faf6ee;--card:#fffdf8;--ink:#2b2226;--mute:#6d6166;--wine:#7a1f3d;--gold:#c9a24b;--sage:#e4ebe1;--line:#e7dfcf}
+@media (prefers-color-scheme:dark){:root{--bg:#1a1417;--card:#241c20;--ink:#f1e9ea;--mute:#b3a6ab;--wine:#d98aa3;--sage:#26332a;--line:#3a2e34;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:680px;margin:0 auto;padding:18px 16px 48px}
+a{color:var(--wine);font-weight:600}
+h1{font-family:Georgia,serif;color:var(--wine);margin:8px 0}
+.muted{color:var(--mute)}
+.box{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--gold);border-radius:12px;padding:16px 18px;margin:14px 0}
+label{display:block;margin:10px 0 0;font-weight:600;font-size:.92rem}
+input,select,textarea{width:100%;margin-top:4px;padding:12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit}
+.chk{display:flex;gap:10px;align-items:flex-start;font-weight:400}
+.chk input{width:auto;margin-top:5px}
+.btn{margin-top:12px;background:var(--wine);color:#fff;border:none;border-radius:10px;padding:12px 18px;font:600 1rem system-ui,sans-serif;cursor:pointer}
+.btn:disabled{opacity:.6}
+.link{background:none;border:none;color:var(--wine);text-decoration:underline;font:inherit;cursor:pointer;padding:6px 0}
+.seg{display:flex;gap:8px}
+.seg button{flex:1;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--wine);color:#fff;border-color:var(--wine)}
+.post{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:10px;padding:12px 14px;margin:10px 0}
+.who{font-size:.84rem;color:var(--mute);margin:0 0 4px}
+.kind{background:var(--sage);border-radius:6px;padding:1px 8px;font-weight:600;font-size:.76rem;margin-right:6px}
+.post p{margin:0;overflow-wrap:anywhere}
+.acts button{background:none;border:none;color:var(--wine);text-decoration:underline;font-size:.84rem;cursor:pointer;padding:6px 10px 0 0}
+#msg{margin:8px 0 0;min-height:1.4em}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+<p><a href="index.html">← Back to Neighbors Helping Neighbors</a></p>
+<h1>Neighbor board</h1>
+<p class="muted">Offer help, ask for help or say thanks. Keep it kind, and don’t post phone numbers, addresses or other private details.</p>
+
+<div id="setup" class="box" hidden><b>Almost ready.</b> The site owner still needs to paste the Firebase settings into <code>community.html</code>.</div>
+
+<section id="auth" class="box" hidden>
+<div class="seg"><button id="mIn" aria-pressed="true" type="button">Sign in</button><button id="mUp" aria-pressed="false" type="button">Create account</button></div>
+<label id="nameRow" hidden>Display name<input id="name" maxlength="40" autocomplete="nickname" placeholder="First name and last initial"></label>
+<label>Email<input id="email" type="email" autocomplete="email"></label>
+<label>Password (8+ characters)<input id="pw" type="password" minlength="8" autocomplete="current-password"></label>
+<label id="ageRow" class="chk" hidden><input id="age" type="checkbox"><span>I’m 13 or older and I live in or near Cinco Ranch.</span></label>
+<button class="btn" id="go" type="button">Sign in</button><br>
+<button class="link" id="forgot" type="button">Forgot password?</button>
+</section>
+
+<section id="verify" class="box" hidden>
+<b>One more step: verify your email.</b>
+<p class="muted">We sent a link to <span id="vmail"></span>. Open it, then come back and tap the button.</p>
+<button class="btn" id="vdone" type="button">I’ve verified</button>
+<button class="link" id="vresend" type="button">Resend email</button>
+</section>
+
+<section id="app" hidden>
+<div class="top"><span class="muted">Signed in as <b id="me"></b></span><button class="link" id="out" type="button">Sign out</button></div>
+<div class="box">
+<label>What would you like to share?<select id="kind"><option>I can help</option><option>I need help</option><option>Thank you</option></select></label>
+<label>Message<textarea id="text" rows="3" maxlength="280" placeholder="Keep it short (280 characters)"></textarea></label>
+<button class="btn" id="post" type="button">Post to the board</button>
+</div>
+<div id="list"></div>
+</section>
+<p id="msg" role="status"></p>
+</div>
+
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import {getAuth,onAuthStateChanged,createUserWithEmailAndPassword,signInWithEmailAndPassword,signOut,sendEmailVerification,sendPasswordResetEmail,updateProfile} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import {getFirestore,collection,addDoc,deleteDoc,doc,query,orderBy,limit,onSnapshot,serverTimestamp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+/* ===== SITE OWNER: paste your Firebase web app settings here (they are safe to publish) ===== */
+const CONFIG={apiKey:"PASTE",authDomain:"PASTE",projectId:"PASTE",appId:"PASTE"};
+/* Moderators: must match the list in firestore.rules. */
+const ADMINS=["PASTE-MODERATOR-EMAIL"];
+/* ===== END ===== */
+
+const $=id=>document.getElementById(id);
+const say=t=>{$("msg").textContent=t||""};
+const ERR={"auth/invalid-credential":"That email or password isn’t right.","auth/email-already-in-use":"There’s already an account with that email. Try signing in.","auth/weak-password":"Please use a password with at least 8 characters.","auth/invalid-email":"That email address doesn’t look right.","auth/too-many-requests":"Too many tries. Please wait a few minutes."};
+const fail=e=>say(ERR[e.code]||"Something went wrong. Please try again.");
+
+if(Object.values(CONFIG).some(v=>v.startsWith("PASTE"))){$("setup").hidden=false}
+else{
+  const app=initializeApp(CONFIG),auth=getAuth(app),db=getFirestore(app);
+  let signup=false,unsub=null;
+  const mode=up=>{signup=up;$("mIn").setAttribute("aria-pressed",!up);$("mUp").setAttribute("aria-pressed",up);$("nameRow").hidden=!up;$("ageRow").hidden=!up;$("go").textContent=up?"Create account":"Sign in";$("pw").autocomplete=up?"new-password":"current-password";say()};
+  $("mIn").onclick=()=>mode(false);$("mUp").onclick=()=>mode(true);
+  $("go").onclick=async()=>{
+    const email=$("email").value.trim(),pw=$("pw").value;say();
+    try{
+      if(signup){
+        const name=$("name").value.trim();
+        if(name.length<2){say("Please add a display name.");return}
+        if(!$("age").checked){say("You need to confirm you’re 13 or older and live nearby.");return}
+        const c=await createUserWithEmailAndPassword(auth,email,pw);
+        await updateProfile(c.user,{displayName:name});
+        await sendEmailVerification(c.user);
+      }else{await signInWithEmailAndPassword(auth,email,pw)}
+    }catch(e){fail(e)}
+  };
+  $("forgot").onclick=async()=>{const e=$("email").value.trim();if(!e){say("Type your email above first.");return}try{await sendPasswordResetEmail(auth,e);say("If that email has an account, a reset link is on its way.")}catch(x){fail(x)}};
+  $("out").onclick=()=>signOut(auth);
+  $("vresend").onclick=async()=>{try{await sendEmailVerification(auth.currentUser);say("Sent. Check your inbox and spam folder.")}catch(e){fail(e)}};
+  $("vdone").onclick=async()=>{await auth.currentUser.reload();await auth.currentUser.getIdToken(true);show(auth.currentUser)};
+  onAuthStateChanged(auth,u=>show(u));
+
+  function show(u){
+    if(unsub){unsub();unsub=null}
+    $("auth").hidden=!!u;$("verify").hidden=!(u&&!u.emailVerified);$("app").hidden=!(u&&u.emailVerified);
+    if(!u||!u.emailVerified){if(u)$("vmail").textContent=u.email;return}
+    $("me").textContent=u.displayName||"Neighbor";say();
+    const isAdmin=ADMINS.indexOf(u.email)>-1;
+    unsub=onSnapshot(query(collection(db,"posts"),orderBy("createdAt","desc"),limit(50)),snap=>{
+      const list=$("list");list.textContent="";
+      if(snap.empty){const p=document.createElement("p");p.className="muted";p.textContent="No posts yet. Be the first to offer or ask for help.";list.appendChild(p)}
+      snap.forEach(d=>{
+        const x=d.data(),el=document.createElement("div");el.className="post";
+        const w=document.createElement("p");w.className="who";
+        const k=document.createElement("span");k.className="kind";k.textContent=x.kind;
+        const when=x.createdAt?x.createdAt.toDate().toLocaleDateString():"just now";
+        w.append(k,document.createTextNode((x.name||"Neighbor")+" · "+when));
+        const m=document.createElement("p");m.textContent=x.text;
+        const a=document.createElement("div");a.className="acts";
+        if(x.uid===u.uid||isAdmin){const b=document.createElement("button");b.textContent="Remove";b.onclick=()=>deleteDoc(doc(db,"posts",d.id)).catch(()=>say("Couldn’t remove that."));a.appendChild(b)}
+        if(x.uid!==u.uid){const r=document.createElement("button");r.textContent="Report";r.onclick=()=>addDoc(collection(db,"reports"),{postId:d.id,by:u.uid,createdAt:serverTimestamp()}).then(()=>{r.textContent="Reported";r.disabled=true}).catch(()=>say("Couldn’t send the report."));a.appendChild(r)}
+        el.append(w,m,a);list.appendChild(el);
+      });
+    },()=>say("The board couldn’t load right now."));
+    $("post").onclick=async()=>{
+      const t=$("text").value.trim();if(!t)return;
+      const b=$("post");b.disabled=true;say();
+      try{await addDoc(collection(db,"posts"),{uid:u.uid,name:(u.displayName||"Neighbor").slice(0,40),kind:$("kind").value,text:t.slice(0,280),createdAt:serverTimestamp()});$("text").value=""}
+      catch(e){say("Couldn’t post. Please try again.")}
+      b.disabled=false;
+    };
+  }
+}
+</script>
+</body>
+</html>

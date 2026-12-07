@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Neighbors for Neighbors · Cinco Ranch</title>
+<style>
+:root{--bg:#faf6ee;--card:#fffdf8;--ink:#2b2226;--mute:#6d6166;--wine:#7a1f3d;--wine-ink:#fff;--sage:#e4ebe1;--sage-ink:#3f5a3d;--gold:#c9a24b;--line:#e7dfcf;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1a1417;--card:#241c20;--ink:#f1e9ea;--mute:#b3a6ab;--wine:#d98aa3;--wine-ink:#2a0f19;--sage:#26332a;--sage-ink:#a9cfa5;--gold:#e0bd6a;--line:#3a2e34;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1a1417;--card:#241c20;--ink:#f1e9ea;--mute:#b3a6ab;--wine:#d98aa3;--wine-ink:#2a0f19;--sage:#26332a;--sage-ink:#a9cfa5;--gold:#e0bd6a;--line:#3a2e34;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Georgia,"Times New Roman",serif}
+.sans,button,.tag,.org{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:900px;margin:0 auto;padding:18px 16px 48px}
+header{background:var(--wine);color:var(--wine-ink);border-radius:16px;padding:26px 22px;border-bottom:5px solid var(--gold);margin-bottom:16px}
+.kicker{font:600 .78rem system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;opacity:.9}
+header h1{margin:6px 0;font-size:2rem;line-height:1.15}
+header p{margin:0;opacity:.93}
+.giving{background:var(--sage);color:var(--sage-ink);border-left:5px solid var(--gold);border-radius:10px;padding:10px 14px;margin-bottom:14px;font-family:system-ui,sans-serif;font-size:.95rem}
+.tabs{display:flex;border-bottom:2px solid var(--line);margin-bottom:14px}
+.tabs button{flex:1;border:none;background:none;color:var(--mute);font-weight:600;font-size:1rem;padding:12px 6px;cursor:pointer;border-bottom:4px solid transparent;margin-bottom:-2px}
+.tabs button[aria-selected="true"]{color:var(--wine);border-bottom-color:var(--gold)}
+.warn{font:.9rem system-ui,sans-serif;color:var(--mute);margin:0 0 14px}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:14px;font:.9rem system-ui,sans-serif}
+.bar button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:6px 13px;font-size:.88rem;cursor:pointer}
+.bar button[aria-pressed="true"]{background:var(--wine);color:var(--wine-ink);border-color:var(--wine)}
+.grid{display:grid;gap:14px}
+@media(min-width:700px){.grid{grid-template-columns:1fr 1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--gold);border-radius:12px;padding:16px 18px;display:flex;flex-direction:column}
+.org{font-size:.76rem;text-transform:uppercase;letter-spacing:.07em;color:var(--mute);margin:0}
+.card h2{margin:3px 0 8px;font-size:1.18rem;color:var(--wine)}
+.tag{align-self:flex-start;background:var(--sage);color:var(--sage-ink);border-radius:6px;padding:2px 9px;font-size:.78rem;font-weight:600;margin-bottom:8px}
+.tag.hot{background:var(--wine);color:var(--wine-ink)}
+.card p.t{margin:0 0 10px}
+.where{font:.88rem system-ui,sans-serif;color:var(--mute);margin-top:auto}
+.btn{display:inline-block;margin-top:10px;background:var(--wine);color:var(--wine-ink)!important;border-radius:8px;padding:8px 14px;text-decoration:none;font:600 .9rem system-ui,sans-serif;align-self:flex-start}
+.empty{color:var(--mute);font-family:system-ui,sans-serif}
+footer{margin-top:26px;font:.85rem system-ui,sans-serif;color:var(--mute);border-top:1px solid var(--line);padding-top:14px}
+.brand{display:flex;gap:16px;align-items:center}
+.logo{width:80px;height:80px;flex:none}
+.tools{display:flex;gap:8px;margin-bottom:12px}
+.tools input{flex:1;min-width:0;padding:12px 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:1rem system-ui,sans-serif}
+.tools button{border:1px solid var(--wine);background:none;color:var(--wine);border-radius:10px;padding:0 16px;font:600 .95rem system-ui,sans-serif;cursor:pointer}
+.btn{padding:11px 16px}
+.tabs button{padding:14px 6px}
+.post{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:10px;padding:12px 14px;margin-bottom:10px}
+.post .who{font:.82rem system-ui,sans-serif;color:var(--mute);margin:0 0 4px}
+.post p{margin:0}
+.post .del{background:none;border:none;color:var(--wine);font:.82rem system-ui,sans-serif;cursor:pointer;text-decoration:underline;padding:0;margin-top:6px}
+.form{display:grid;gap:8px;margin-bottom:16px}
+.form select,.form textarea{padding:11px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:1rem system-ui,sans-serif;width:100%}
+.form .btn{border:none;cursor:pointer;margin:0}
+.kind{display:inline-block;background:var(--sage);color:var(--sage-ink);border-radius:6px;padding:1px 8px;font:600 .75rem system-ui,sans-serif;margin-right:6px}
+.head{display:flex;align-items:center;gap:10px;margin-bottom:4px}
+.badge{flex:none;width:44px;height:44px;border-radius:50%;background:hsl(var(--h) 42% 36%);color:#fff;display:grid;place-items:center;font:700 .8rem system-ui,sans-serif;letter-spacing:.02em}
+[hidden]{display:none!important}
+@media print{.tabs,.bar,.btn{display:none}[hidden]{display:block!important}body{background:#fff}.card{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<div class="brand">
+<svg class="logo" viewBox="0 0 200 200" role="img" aria-label="Neighbors for Neighbors logo: two neighboring houses sharing a heart"><rect x="5" y="5" width="190" height="190" rx="42" fill="#faf6ee"/><g transform="translate(0,-23)"><path d="M80 120 130 72l50 48v55H80z" fill="#c9a24b"/><path d="M20 120 70 72l50 48v55H20z" fill="#7a1f3d"/><path d="M100 162c-12-8-16-14-16-18a8 8 0 0 1 16-4 8 8 0 0 1 16 4c0 4-4 10-16 18z" fill="#faf6ee"/></g></svg>
+<div><div class="kicker">Cinco Ranch · Katy, Texas</div>
+<h1>Neighbors for Neighbors</h1>
+<p>Ways to give and volunteer within about 10 miles of Cinco Ranch. Pick a tab.</p></div>
+</div>
+</header>
+
+<div class="giving" id="banner" hidden></div>
+
+<div class="tools"><input id="q" type="search" placeholder="Search a group, item or place" aria-label="Search"><button id="share" type="button">Share</button></div>
+<div class="tabs" role="tablist">
+<button role="tab" id="t-needs" aria-selected="true" aria-controls="needs">Items needed</button>
+<button role="tab" id="t-volunteer" aria-selected="false" aria-controls="volunteer">Volunteer</button>
+<button role="tab" id="t-community" aria-selected="false" aria-controls="community">Community</button>
+</div>
+
+<section id="needs" role="tabpanel" aria-labelledby="t-needs">
+<p class="warn"><b>Before you drop off:</b> needs change. Call or check the website for the current list, hours and any limits (frozen items, gently used only).</p>
+<div class="grid" id="needsGrid"></div>
+</section>
+
+<section id="volunteer" role="tabpanel" aria-labelledby="t-volunteer" hidden>
+<p class="warn"><b>Before you sign up:</b> ages, training and shifts vary. Use each organization’s own form. “With adult” means an adult must volunteer alongside the minor.</p>
+<div class="bar" id="ageBar" role="group" aria-label="Filter by age">
+<span>I’m:</span>
+<button aria-pressed="true" data-max="99" data-all="1">Show all</button>
+<button aria-pressed="false" data-max="12">Under 13</button>
+<button aria-pressed="false" data-max="15">13–15</button>
+<button aria-pressed="false" data-max="17">16–17</button>
+<button aria-pressed="false" data-max="98">18+</button>
+</div>
+<div class="grid" id="volGrid"></div>
+<p class="empty" id="volEmpty" hidden>Nothing listed for that age yet. Ask an organization about family or group options.</p>
+</section>
+
+<section id="community" role="tabpanel" aria-labelledby="t-community" hidden>
+<p class="warn"><b>Neighbor board.</b> Offer help, ask for help or say thanks. Keep it kind, and don’t post phone numbers, addresses or other private details. Posts show your claude.ai display name, and the page owner can remove any post.</p>
+<div id="cmGate" class="warn" hidden></div>
+<div class="form" id="cmForm" hidden>
+<select id="cmKind" aria-label="Post type"><option>I can help</option><option>I need help</option><option>Thank you</option></select>
+<textarea id="cmText" rows="3" maxlength="280" placeholder="Share something short (280 characters)"></textarea>
+<button class="btn" id="cmPost" type="button">Post to the board</button>
+</div>
+<div id="cmList"></div>
+</section>
+
+<footer id="foot"></footer>
+</div>
+
+<script>
+/* ===== EDIT ONLY THIS BLOCK ===== */
+var UPDATED = "December 7, 2026";
+/* Optional banner. Disappears after "expires" (YYYY-MM-DD). */
+var BANNER = {text:"Giving Tuesday is December 1. Pick one request below and make it count.", expires:"2026-12-01"};
+/* Needs: "expires" (YYYY-MM-DD) hides a card automatically after that day. */
+var NEEDS = [
+ {org:"Katy Christian Ministries", title:"Turkeys, hams & pantry staples", tag:"Deadline Dec. 12", hot:true, expires:"2026-12-12",
+  text:"Keep turkeys and hams frozen until drop-off. The pantry’s most-needed items right now: peanut butter, crackers, granola bars, mac and cheese, canned corn, green beans and fruit, spaghetti, sugar, cake mix, Pop-Tarts, and Fabuloso or Pine-Sol cleaner.",
+  where:"Food Pantry, 3506 Porter Rd., Suite F, Katy · Mon–Thu daytime. Call 281-391-5261 to confirm drop-off hours. Donations go in on the northeast side of the building.", url:"https://ktcm.org/", cta:"Website & donation info"},
+ {org:"The Ballard House", title:"Supplies, meals & “60 for 60”", tag:"Ongoing",
+  text:"No-cost housing for patients and caregivers. They accept water bottles, household items and money gifts, and keep a current supply list on Amazon. Their 60 for 60 campaign asks 1,000 supporters to give $60 a month to fully fund a year of care.",
+  where:"21421 Cinco Park Rd., Katy", url:"https://www.theballardhouse.org/", cta:"Website & giving"},
+ {org:"Monty Ballard YMCA at Cinco Ranch", title:"Athletic shoes", tag:"Ask for dates",
+  text:"Clean, gently used athletic shoes in good condition. Ask the front desk about the current collection window.",
+  where:"22807 Westheimer Pkwy., Katy", url:"https://ymcahouston.org/locations/monty-ballard-ymca-cinco-ranch", cta:"Branch website"},
+ {org:"Clothed by Faith · Katy", title:"Clothing, shoes, new socks & underwear", tag:"Year-round",
+  text:"Gently used clothing and shoes, plus new socks and underwear. Drop off at the Katy warehouse during open hours.",
+  where:"802 Dominion Dr., Suites 100–300, Katy", url:"https://www.clothedbyfaith.org/", cta:"Donation guidelines"},
+ {org:"Katy Responds", title:"Building materials & tools", tag:"Contact first",
+  text:"Home repair and restoration for vulnerable families. Financial gifts and usable building materials help projects move forward.",
+  where:"Serving Fort Bend, western Harris & Waller", url:"https://www.katyresponds.org/", cta:"Website"},
+ {org:"Lunches of Love", title:"Juice boxes, snacks & gift cards", tag:"Check hours first",
+  text:"Free sack lunches and weekend care packages for Fort Bend County students. Especially needed: juice boxes, fruit cups, granola bars, snack bags.",
+  where:"1416 Radio Lane, Rosenberg (serves Katy-area schools)", url:"https://lunchesoflove.net/get-involved/", cta:"Donate / get involved"},
+ {org:"Sleep in Heavenly Peace · Houston Central West", title:"Bedding, pillows & mattresses", tag:"Check drop-offs",
+  text:"Free beds for children sleeping on the floor. New or gently used twin bedding, pillows and mattresses help finish each bed.",
+  where:"Katy chapter, drop-off locations on their site", url:"https://shpbeds.org/chapter/tx-houston-central-w/", cta:"Chapter page"}
+];
+/* Volunteer: "from" = youngest age that can take part (with an adult if noted). */
+var VOLUNTEER = [
+ {org:"Katy Christian Ministries", title:"Food pantry, garden, resale & more", from:13, age:"13+ (13–15 with adult), pantry 16+",
+  text:"Sort donations, help clients, work in the garden or support the office. Application and orientation required, no walk-ins.",
+  where:"3506 Porter Rd., Katy", url:"https://ktcm.org/volunteer-opportunities-katy-tx/", cta:"Volunteer application"},
+ {org:"Kolache Factory 5K/10K/Kids Dash", title:"Race-weekend volunteer crew", from:0, age:"Check the sign-up page",
+  text:"Houston’s kolache-powered race is Saturday, March 6, 2027, at Addicks Park and Ride. Past years had packet pick-up and race-morning shifts. The sign-up page still shows last year’s shifts, so check back for 2027 roles.",
+  where:"14230 Katy Fwy., Houston", url:"https://runsignup.com/Race/Volunteer/TX/Houston/KolacheChallenge5K", cta:"Race volunteer sign-up"},
+ {org:"Fort Bend County Libraries · Cinco Ranch Branch", title:"Teen Advisory Group & library help", from:13, age:"TAG: grades 9–12; library help usually 13+",
+  text:"TAG members plan teen programs and earn service hours September–May. Anyone can fill out the library volunteer form.",
+  where:"2620 Commercial Center Blvd., Katy", url:"https://www.fortbendlibraries.gov/get-involved/volunteer", cta:"Library volunteer form"},
+ {org:"The Ballard House", title:"Hospitality, meals & house support", from:0, age:"All ages; under 16 with a parent",
+  text:"Help with meals, yard work, cleaning, reception or pantry stocking. Students under 18 don’t need the application and can drop in Mon–Fri 3–6 p.m. or Sat–Sun 1–5 p.m. (2 hours max a day). Adults and groups start with the volunteer page.",
+  where:"21421 Cinco Park Rd., Katy", url:"https://www.theballardhouse.org/", cta:"Volunteer sign-up"},
+ {org:"Lunches of Love", title:"Pack lunches & decorate bags", from:0, age:"All ages welcome",
+  text:"Pack sack lunches, decorate bags, make sandwiches or deliver meals. 100% volunteer-run and great for families and groups.",
+  where:"1416 Radio Lane, Rosenberg", url:"https://lunchesoflove.net/get-involved/", cta:"Volunteer calendar"},
+ {org:"Sleep in Heavenly Peace · Katy", title:"Build & deliver beds for kids", from:0, age:"All ages; under 12 with a parent at all times",
+  text:"Build bunk beds, no experience needed, or deliver finished beds. Check the chapter calendar for build days. Everyone signs a release form.",
+  where:"Build locations vary", url:"https://shpbeds.org/chapter/tx-houston-central-w/", cta:"Chapter calendar"},
+ {org:"Clothed by Faith · Katy", title:"Sort clothing & prepare packages", from:14, age:"14+ (14–15 with adult)",
+  text:"Two-hour weekday warehouse shifts, 10 a.m.–4 p.m. Register, watch the training videos, then book shifts.",
+  where:"802 Dominion Dr., Katy", url:"https://www.clothedbyfaith.org/volunteer", cta:"Volunteer registration"},
+ {org:"Katy Responds", title:"Home repair & restoration", from:0, age:"Check the registration page",
+  text:"Construction, painting, cleanup, landscaping and admin help. Workdays are typically Tue, Thu and Sat. Register before attending.",
+  where:"Serving Fort Bend, western Harris & Waller", url:"https://www.katyresponds.org/volunteer", cta:"Initial registration"},
+ {org:"Texas Children’s Hospital West Campus", title:"Hospital volunteer program", from:15, age:"Summer Junior 15–17; adult 18+ (high school graduate)",
+  text:"Applications are closed right now. Adult applications reopen in February 2027, and Summer Junior details are posted in early 2027. Weekday daytime shifts only, plus an interview, health clearance and a background check.",
+  where:"18200 Katy Fwy., Katy", url:"https://www.texaschildrens.org/patients-families/volunteer-services/west-campus", cta:"West Campus info"}
+];
+var FOOTER = "Always confirm current needs, ages and schedules with each organization. Last updated by your neighborhood volunteers: " ;
+/* ===== END EDIT BLOCK ===== */
+
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+var d=new Date(), today=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+function live(x){return !x.expires || x.expires>=today}
+var INITIALS={"Katy Christian Ministries":"KCM","The Ballard House":"BH","Monty Ballard YMCA at Cinco Ranch":"Y","Clothed by Faith · Katy":"CF","Katy Responds":"KR","Lunches of Love":"LL","Sleep in Heavenly Peace · Houston Central West":"SHP","Sleep in Heavenly Peace · Katy":"SHP","Kolache Factory 5K/10K/Kids Dash":"KF","Fort Bend County Libraries · Cinco Ranch Branch":"FBCL","Texas Children’s Hospital West Campus":"TC"};
+function badge(o){var t=INITIALS[o]||o.charAt(0),h=0;for(var i=0;i<t.length;i++)h=(h*47+t.charCodeAt(i)*13)%360;return '<span class="badge" style="--h:'+h+'" aria-hidden="true">'+esc(t)+'</span>'}
+function card(x,extra){
+  return '<div class="card"><div class="head">'+badge(x.org)+'<p class="org">'+esc(x.org)+'</p></div><h2>'+esc(x.title)+'</h2>'
+   +'<span class="tag'+(x.hot?' hot':'')+'">'+esc(extra)+'</span><p class="t">'+esc(x.text)+'</p>'
+   +'<div class="where">'+esc(x.where)+'</div><a class="btn" href="'+esc(x.url)+'" target="_blank" rel="noopener">'+esc(x.cta)+' ↗</a></div>';
+}
+document.getElementById("foot").textContent = FOOTER+UPDATED+".";
+if(BANNER && live(BANNER)){var b=document.getElementById("banner");b.textContent=BANNER.text;b.hidden=false}
+document.getElementById("needsGrid").innerHTML = NEEDS.filter(live).map(function(n){return card(n,n.tag)}).join("");
+var volGrid=document.getElementById("volGrid"), volEmpty=document.getElementById("volEmpty");
+function renderVol(max){
+  var list=VOLUNTEER.filter(function(v){return v.from<=max});
+  volGrid.innerHTML=list.map(function(v){return card(v,"Ages: "+v.age)}).join("");
+  volEmpty.hidden=list.length>0;applyQ();
+}
+renderVol(99);
+document.getElementById("ageBar").addEventListener("click",function(e){
+  var b=e.target.closest("button"); if(!b) return;
+  this.querySelectorAll("button").forEach(function(x){x.setAttribute("aria-pressed",x===b)});
+  renderVol(+b.dataset.max);
+});
+var views=["needs","volunteer","community"];
+function show(){
+  var h=location.hash.replace("#",""); if(views.indexOf(h)<0) h="needs";
+  views.forEach(function(v){
+    document.getElementById(v).hidden=(v!==h);
+    document.getElementById("t-"+v).setAttribute("aria-selected",v===h);
+  });
+}
+views.forEach(function(v){document.getElementById("t-"+v).addEventListener("click",function(){location.hash=v})});
+window.addEventListener("hashchange",show); show();
+function applyQ(){
+  var q=document.getElementById("q").value.trim().toLowerCase();
+  document.querySelectorAll("#needsGrid .card,#volGrid .card").forEach(function(c){c.style.display=(!q||c.textContent.toLowerCase().indexOf(q)>-1)?"":"none"});
+}
+document.getElementById("q").addEventListener("input",applyQ);
+document.getElementById("share").addEventListener("click",function(){
+  var u=location.href.split("#")[0],b=this;
+  if(navigator.share){navigator.share({title:document.title,url:u}).catch(function(){})}
+  else if(navigator.clipboard){navigator.clipboard.writeText(u).then(function(){b.textContent="Link copied";setTimeout(function(){b.textContent="Share"},2000)}).catch(function(){})}
+});
+(function(){
+  var gate=document.getElementById("cmGate"),form=document.getElementById("cmForm"),list=document.getElementById("cmList");
+  function note(t){gate.textContent=t;gate.hidden=false}
+  if(!window.claude||!claude.use){note("Sign in with your claude.ai account to see the board.");return}
+  Promise.all([claude.use("db"),claude.use("user")]).then(function(r){
+    var db=r[0],user=r[1];
+    if(!db||!user){note("Sign in with your claude.ai account to read the board. Posting is open to neighbors the page owner has invited.");return}
+    var me=null,owner=false,docs=[];
+    Promise.all([user.id(),user.isOwner(),user.can("data.write")]).then(function(v){
+      me=v[0];owner=!!v[1];
+      var canPost=!!me&&v[2]!==false;
+      form.hidden=!canPost;
+      if(!canPost)note("You can read the board. Ask the page owner for an invite to post.");
+      draw();
+    });
+    var t=setTimeout(function(){if(!docs.length)list.textContent="The board is taking a while to load."},10000);
+    db.collection("board").onSnapshot(function(s){clearTimeout(t);docs=s.docs;draw()},function(){clearTimeout(t);note("The board couldn’t load right now.")});
+    function draw(){
+      var posts=[];
+      docs.forEach(function(d){((d.data()||{}).posts||[]).forEach(function(p){posts.push({uid:d.id,p:p})})});
+      posts.sort(function(a,b){return b.p.ts-a.p.ts});posts=posts.slice(0,50);
+      var ids=posts.map(function(x){return x.uid}).filter(function(x,i,a){return a.indexOf(x)===i});
+      user.profiles(ids).then(function(pr){
+        list.textContent="";
+        if(!posts.length){var e=document.createElement("p");e.className="empty";e.textContent="No posts yet. Be the first to offer or ask for help.";list.appendChild(e);return}
+        posts.forEach(function(x){
+          var el=document.createElement("div");el.className="post";
+          var w=document.createElement("p");w.className="who";
+          var k=document.createElement("span");k.className="kind";k.textContent=x.p.kind;
+          w.appendChild(k);w.appendChild(document.createTextNode(((pr[x.uid]&&pr[x.uid].name)||"A neighbor")+" · "+new Date(x.p.ts).toLocaleDateString()));
+          var m=document.createElement("p");m.textContent=x.p.text;
+          el.appendChild(w);el.appendChild(m);
+          if(x.uid===me||owner){var b=document.createElement("button");b.className="del";b.textContent="Remove";b.onclick=function(){remove(x.uid,x.p.id)};el.appendChild(b)}
+          list.appendChild(el);
+        });
+      });
+    }
+    function mine(uid){return db.doc("board/"+uid).get().then(function(s){return s.exists?((s.data()||{}).posts||[]):[]})}
+    function remove(uid,id){mine(uid).then(function(ps){return db.doc("board/"+uid).set({posts:ps.filter(function(p){return p.id!==id})})}).catch(function(){note("Couldn’t remove that post.")})}
+    document.getElementById("cmPost").addEventListener("click",function(){
+      var ta=document.getElementById("cmText"),txt=ta.value.trim(),btn=this;
+      if(!txt||!me)return;
+      btn.disabled=true;
+      mine(me).then(function(ps){
+        ps.push({id:String(Date.now()),kind:document.getElementById("cmKind").value,text:txt.slice(0,280),ts:Date.now()});
+        return db.doc("board/"+me).set({posts:ps.slice(-20)});
+      }).then(function(){ta.value=""}).catch(function(){note("Couldn’t post. You may need an invite.")}).then(function(){btn.disabled=false});
+    });
+  });
+})();
+</script>
+</body>
+</html>
